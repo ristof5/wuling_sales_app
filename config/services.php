@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'sales_whatsapp' => [
+        'name' => env('SALES_CONTACT_NAME', 'William Arios'),
+        'number' => env('SALES_WHATSAPP_NUMBER', '6282129618748'),
+    ],
+
 ];

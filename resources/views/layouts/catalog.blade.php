@@ -6,6 +6,9 @@
     <title>@yield('title', config('app.name', 'Wuling Sales Catalog'))</title>
     <meta name="description" content="@yield('meta_description', 'Katalog digital resmi dealer Wuling Motors — jelajahi model EV, Hybrid, SUV, dan MPV beserta varian, harga OTR, warna, dan spesifikasi lengkap.')">
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">

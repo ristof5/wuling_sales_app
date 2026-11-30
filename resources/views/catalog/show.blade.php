@@ -8,6 +8,8 @@
         $initialVariant = $variantsPayload[0] ?? null;
         $initialPrice = $initialVariant ? $initialVariant['price_otr'] : $car->starting_price;
         $initialColor = $colorsPayload[0] ?? null;
+        $salesContactName = (string) config('services.sales_whatsapp.name', 'William Arios');
+        $salesWhatsappNumber = preg_replace('/\D+/', '', (string) config('services.sales_whatsapp.number', '6282129618748')) ?: '';
     @endphp
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 pb-24 md:pb-12">
@@ -232,12 +234,12 @@
                         </a>
                         <a
                             id="whatsapp-share-btn"
-                            href="https://wa.me/?text={{ urlencode("Halo, saya tertarik dengan {$car->name}" . ($initialVariant ? " varian {$initialVariant['name']}" : '') . '.') }}"
+                            href="https://wa.me/{{ $salesWhatsappNumber }}?text={{ urlencode("Halo {$salesContactName}, saya tertarik dengan {$car->name}" . ($initialVariant ? " varian {$initialVariant['name']}" : '') . '.') }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="flex-1 min-h-[44px] px-4 rounded-lg border border-[#121417] text-[#111827] hover:bg-[#121417] hover:text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition"
                         >
-                            Share / Tanya Sales
+                            Tanya Sales
                         </a>
                     </div>
                 </div>
@@ -414,6 +416,8 @@
     <script>
         (function () {
             const carName = @json($car->name);
+            const salesContactName = @json($salesContactName);
+            const salesWhatsappNumber = @json($salesWhatsappNumber);
             const variants = @json($variantsPayload);
             const images = @json($imagesPayload);
 
@@ -643,7 +647,7 @@
                     return;
                 }
 
-                let text = 'Halo, saya tertarik dengan ' + carName;
+                let text = 'Halo ' + salesContactName + ', saya tertarik dengan ' + carName;
                 if (selectedVariant) {
                     text += ' varian ' + selectedVariant.name + ' (' + formatRupiah(selectedVariant.price_otr) + ')';
                 }
@@ -652,7 +656,8 @@
                 }
                 text += '. Mohon info promo & ketersediaan unit.';
 
-                whatsappBtn.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+                const baseUrl = salesWhatsappNumber ? 'https://wa.me/' + salesWhatsappNumber : 'https://wa.me/';
+                whatsappBtn.href = baseUrl + '?text=' + encodeURIComponent(text);
             }
 
             variantButtons.forEach(function (btn) {

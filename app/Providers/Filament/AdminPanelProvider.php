@@ -33,6 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Wuling Sales Admin')
+            ->favicon(asset('favicon.svg'))
             ->font('Poppins')
             ->colors([
                 'primary' => Color::hex('#D90429'),

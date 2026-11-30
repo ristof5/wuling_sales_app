@@ -45,6 +45,7 @@ class PublicCatalogTest extends TestCase
 
         $this->get('/')
             ->assertOk()
+            ->assertSee('favicon.svg')
             ->assertSee('Wuling Air ev')
             ->assertSee('Rp 190.000.000')
             ->assertSee('200 km')
@@ -118,12 +119,15 @@ class PublicCatalogTest extends TestCase
 
         $this->get('/mobil/wuling-cloud-ev')
             ->assertOk()
+            ->assertSee('favicon.svg')
             ->assertSee('Wuling Cloud EV')
             ->assertSee('Pro 460 km')
             ->assertSee('Rp 398.000.000')
             ->assertSee('50.6 kWh LFP')
             ->assertSee('Cloud White')
             ->assertSee('Simulasi Kredit')
+            ->assertSee('https://wa.me/6282129618748')
+            ->assertSee('Tanya Sales')
             ->assertDontSee('Hidden Discontinued Variant');
     }
 

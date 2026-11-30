@@ -99,6 +99,14 @@ class AuthAndRbacTest extends TestCase
             ->get('/admin')
             ->assertRedirect(ForcePasswordChange::getUrl());
 
+        $this->actingAs($user)
+            ->withHeaders([
+                'X-Livewire' => 'true',
+                'Referer' => ForcePasswordChange::getUrl(),
+            ])
+            ->get('/admin/car-models')
+            ->assertRedirect(ForcePasswordChange::getUrl());
+
         Livewire::actingAs($user)
             ->test(ForcePasswordChange::class)
             ->fillForm([

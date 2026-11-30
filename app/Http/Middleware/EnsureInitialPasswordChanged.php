@@ -43,7 +43,8 @@ class EnsureInitialPasswordChanged
             return true;
         }
 
-        return $request->hasHeader('X-Livewire')
+        return $request->isMethod('POST')
+            && $request->hasHeader('X-Livewire')
             && str_contains((string) $request->headers->get('referer'), 'force-password-change');
     }
 }

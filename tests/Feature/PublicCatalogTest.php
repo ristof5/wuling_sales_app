@@ -136,4 +136,10 @@ class PublicCatalogTest extends TestCase
         $this->get('/mobil/draft-model')
             ->assertNotFound();
     }
+
+    public function test_health_check_endpoint_returns_ok_for_cloud_probes(): void
+    {
+        $this->get('/up')
+            ->assertOk();
+    }
 }

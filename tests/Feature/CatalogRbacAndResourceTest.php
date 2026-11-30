@@ -239,5 +239,6 @@ class CatalogRbacAndResourceTest extends TestCase
 
         $this->assertSame($color->id, $image->car_color_id);
         $this->assertSame('Tampak Depan', $image->caption);
+        $this->assertSame('/storage/'.$storedPath, Storage::disk('public')->url($storedPath));
     }
 }

@@ -79,7 +79,7 @@
                         name="q"
                         value="{{ request('q') }}"
                         placeholder="Cari model mobil Wuling..."
-                        class="flex-1 min-h-[44px] px-3.5 text-sm rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] text-[#111827] placeholder-[#6B7280] focus:outline-none focus:border-[#121417] focus:bg-white"
+                        class="flex-1 min-w-0 min-h-[44px] px-3.5 text-sm rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] text-[#111827] placeholder-[#6B7280] focus:outline-none focus:border-[#121417] focus:bg-white"
                     >
                     <button
                         type="submit"

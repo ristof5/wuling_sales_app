@@ -105,7 +105,7 @@
                         <button
                             type="button"
                             id="gallery-show-all"
-                            class="hidden text-xs font-medium text-[#D90429] hover:underline min-h-[32px]"
+                            class="hidden text-xs font-medium text-[#D90429] hover:underline min-h-[44px] inline-flex items-center px-1"
                         >
                             Tampilkan semua foto
                         </button>
@@ -194,7 +194,7 @@
                                         aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
                                         class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-left flex items-center justify-between gap-3 transition {{ $index === 0 ? 'border-[#121417] bg-[#121417] text-white' : 'border-[#E2E8F0] bg-white text-[#111827] hover:border-[#CBD5E1]' }}"
                                     >
-                                        <span class="text-sm font-medium">{{ $variant['name'] }}</span>
+                                        <span class="text-sm font-medium min-w-0">{{ $variant['name'] }}</span>
                                         <span class="text-xs font-semibold tabular-nums opacity-90 shrink-0">
                                             {{ \App\Models\CarModel::formatRupiah($variant['price_otr']) }}
                                         </span>

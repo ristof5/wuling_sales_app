@@ -1,58 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Wuling Sales Catalog
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web katalog kendaraan dan manajemen sales berbasis **Laravel 13**, **PostgreSQL**, **Filament v5**, dan **Tailwind CSS v4** dengan pendekatan *mobile-first* untuk pelanggan dan kontrol akses berbasis peran (RBAC) di panel admin.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Katalog Publik (`/` & `/mobil/{slug}`)
+- Tampilan *mobile-first* tanpa perlu login.
+- Filter kategori (*Semua*, *EV*, *Hybrid*, *SUV*, *MPV*) dan pencarian model mobil.
+- Halaman detail mobil dengan galeri foto interaktif (filter berdasarkan warna), pemilih varian dinamis (otomatis memperbarui harga OTR & ringkasan powertrain), *accordion* spesifikasi teknis, kalkulator simulasi kredit ringan, serta tombol **Tanya Sales** ke WhatsApp.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Panel Admin (`/admin`)
+- Autentikasi berbasis tabel `master_user` & `master_role` dengan **Laravel Policy**.
+- **Approval Gate:** Hanya akun berstatus `Active` yang dapat masuk ke `/admin` (`Pending` dan `Inactive` otomatis ditolak).
+- **Initial Password Policy:** Akun dengan `flagInitialChangePassword = 'YES'` diarahkan untuk mengganti password saat login pertama kali.
+- **RBAC:**
+  - **Super Admin:** Mengelola `Master User` (CRUD & approval akun) dan seluruh katalog kendaraan.
+  - **Sales:** Mengelola katalog kendaraan (`car_models`, varian, spesifikasi, warna, dan galeri foto), tanpa akses ke menu `Master User` (`403 Forbidden`).
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** PHP 8.3+, Laravel 13
+- **Database:** PostgreSQL
+- **Admin Panel:** Filament v5
+- **Frontend Publik:** Blade, Tailwind CSS v4 (Vite), Vanilla JS
+- **Testing & Formatter:** PHPUnit 12, Laravel Pint
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Cara Menjalankan di Lokal
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Install dependensi PHP & Node.js:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+2. **Siapkan file environment:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database PostgreSQL dan kontak WhatsApp sales di `.env`:
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=wuling_sales
+   DB_USERNAME=postgres
+   DB_PASSWORD=
+
+   FILESYSTEM_DISK=public
+   PUBLIC_DISK_URL=/storage
+
+   SALES_CONTACT_NAME="William Arios"
+   SALES_WHATSAPP_NUMBER=6282129618748
+   ```
+
+3. **Migrasi database & jalankan seeder awal:**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+
+4. **Build aset frontend & jalankan server:**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Akses katalog publik di `http://localhost:8000` dan panel admin di `http://localhost:8000/admin`.
+
+---
+
+## Akun Demo (Seeder Lokal)
+
+Password default semua akun demo adalah `password`:
+
+| Role | Email | Status | Catatan |
+| :--- | :--- | :--- | :--- |
+| Super Admin | `admin@wuling.local` | `Active` | Akses penuh user & katalog |
+| Sales | `sales@wuling.local` | `Active` | Akses katalog saja |
+| Sales | `pending@wuling.local` | `Pending` | Uji penolakan login sebelum di-approve |
+| Sales | `newuser@wuling.local` | `Active` | Uji wajib ganti password awal (`YES`) |
+
+---
+
+## Pengujian
+
+Jalankan seluruh unit & feature test dengan perintah:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

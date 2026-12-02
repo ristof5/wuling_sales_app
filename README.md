@@ -56,8 +56,8 @@ Aplikasi web katalog kendaraan dan manajemen sales berbasis **Laravel 13**, **Po
    FILESYSTEM_DISK=public
    PUBLIC_DISK_URL=/storage
 
-   SALES_CONTACT_NAME="William Arios"
-   SALES_WHATSAPP_NUMBER=6282129618748
+   SALES_CONTACT_NAME=
+   SALES_WHATSAPP_NUMBER=
    ```
 
 3. **Migrasi database & jalankan seeder awal:**

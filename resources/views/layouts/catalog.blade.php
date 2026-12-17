@@ -117,6 +117,8 @@
         </div>
     </footer>
 
+    <x-whatsapp-bubble />
+
     <script>
         (function () {
             const toggleButton = document.getElementById('mobile-search-toggle');

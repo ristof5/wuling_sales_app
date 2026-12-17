@@ -146,4 +146,26 @@ class PublicCatalogTest extends TestCase
         $this->get('/up')
             ->assertOk();
     }
+
+    public function test_public_pages_render_floating_whatsapp_bubble_chat_without_overlapping_detail_sticky_bar(): void
+    {
+        $car = CarModel::factory()->create([
+            'name' => 'Wuling Alvez',
+            'slug' => 'wuling-alvez',
+            'is_published' => true,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('wa-bubble-toggle')
+            ->assertSee('bottom-5 md:bottom-6')
+            ->assertSee('Chat Sales')
+            ->assertSee('Mulai Chat WhatsApp');
+
+        $this->get("/mobil/{$car->slug}")
+            ->assertOk()
+            ->assertSee('wa-bubble-toggle')
+            ->assertSee('bottom-20 md:bottom-6')
+            ->assertSee('Jadwalkan Test Drive');
+    }
 }
